@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.13.7 on win32)" generated="2025-11-20T07:45:08.225588" rpa="false" schemaversion="5">
+<suite id="s1" name="Tests" source="C:\Users\RanjanaA\Desktop\November 2025\RobotFrameworkDemo\tests">
+<suite id="s1-s1" name="Api Test" source="C:\Users\RanjanaA\Desktop\November 2025\RobotFrameworkDemo\tests\api_test.robot">
+<test id="s1-s1-t1" name="API Workflow - Create And Retrieve User" line="8">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-11-20T07:45:08.370908" level="INFO">Creating Session using : alias=api, url=https://reqres.in/api, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>api</arg>
+<arg>${BASE_URL}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-11-20T07:45:08.370711" elapsed="0.000394"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-11-20T07:45:08.371662" level="INFO">${payload} = {'name': 'John', 'job': 'QA Tester'}</msg>
+<var>${payload}</var>
+<arg>name=John</arg>
+<arg>job=QA Tester</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-11-20T07:45:08.371374" elapsed="0.000318"/>
+</kw>
+<kw name="Post Request" owner="RequestsLibrary">
+<msg time="2025-11-20T07:45:08.371918" level="WARN">Keyword 'RequestsLibrary.Post Request' is deprecated. Please use `POST On Session` instead.</msg>
+<msg time="2025-11-20T07:45:08.475212" level="INFO">POST Request : url=https://reqres.in/api/users 
+ path_url=/api/users 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '36', 'Content-Type': 'application/json'} 
+ body=b'{"name": "John", "job": "QA Tester"}' 
+ </msg>
+<msg time="2025-11-20T07:45:08.475527" level="INFO">POST Response : url=https://reqres.in/api/users 
+ status=401, reason=Unauthorized 
+ headers={'Date': 'Thu, 20 Nov 2025 07:45:07 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '27', 'Connection': 'keep-alive', 'Access-Control-Allow-Credentials': 'true', 'Access-Control-Allow-Headers': 'Origin, X-Requested-With, Content-Type, Accept, Authorization, x-api-key', 'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS', 'Access-Control-Allow-Origin': 'http://localhost:5173', 'Etag': 'W/"1b-FQ1mIOMgD7jlZN53VsiSdXzsYTY"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Ratelimit-Limit': '100', 'Ratelimit-Policy': '100;w=60', 'Ratelimit-Remaining': '99', 'Ratelimit-Reset': '60', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=wQzqB%2B%2Fs8lHDPNEa0rhsMwqLeZZ1RNVrR66h6X6mrvk%3D\\u0026sid=c4c9725f-1ab0-44d8-820f-430df2718e11\\u0026ts=1763624707"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=wQzqB%2B%2Fs8lHDPNEa0rhsMwqLeZZ1RNVrR66h6X6mrvk%3D&amp;sid=c4c9725f-1ab0-44d8-820f-430df2718e11&amp;ts=1763624707"', 'Server': 'cloudflare', 'Vary': 'Origin', 'Via': '1.1 heroku-router', 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'X-Request-Id': '4faa087e-0cc2-82f7-6ec6-0de643ad3313', 'X-Xss-Protection': '1; mode=block', 'cf-cache-status': 'DYNAMIC', 'CF-RAY': '9a165372f8407753-LHR'} 
+ body={"error":"Missing API key"} 
+ </msg>
+<msg time="2025-11-20T07:45:08.475718" level="INFO">C:\Users\RanjanaA\Desktop\November 2025\RobotFrameworkDemo\venv\Lib\site-packages\urllib3\connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'reqres.in'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-11-20T07:45:08.476512" level="INFO">${response} = &lt;Response [401]&gt;</msg>
+<var>${response}</var>
+<arg>api</arg>
+<arg>/users</arg>
+<arg>json=${payload}</arg>
+<doc>*DEPRECATED* Please use `POST On Session` instead.</doc>
+<status status="PASS" start="2025-11-20T07:45:08.371893" elapsed="0.104739"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<msg time="2025-11-20T07:45:08.478933" level="FAIL">Url: https://reqres.in/api/users Expected status: 401 != 201</msg>
+<arg>201</arg>
+<arg>${response}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="FAIL" start="2025-11-20T07:45:08.477316" elapsed="0.005709">Url: https://reqres.in/api/users Expected status: 401 != 201</status>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<var>${user_id}</var>
+<arg>${response.json()["id"]}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="NOT RUN" start="2025-11-20T07:45:08.483644" elapsed="0.000058"/>
+</kw>
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<arg>${user_id}</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="NOT RUN" start="2025-11-20T07:45:08.484157" elapsed="0.000050"/>
+</kw>
+<kw name="Get Request" owner="RequestsLibrary">
+<msg time="2025-11-20T07:45:08.484720" level="WARN">Keyword 'RequestsLibrary.Get Request' is deprecated. Please use `GET On Session` instead.</msg>
+<var>${get_resp}</var>
+<arg>api</arg>
+<arg>/users/${user_id}</arg>
+<doc>*DEPRECATED* Please use `GET On Session` instead.</doc>
+<status status="NOT RUN" start="2025-11-20T07:45:08.484663" elapsed="0.000872"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>200</arg>
+<arg>${get_resp}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="NOT RUN" start="2025-11-20T07:45:08.486033" elapsed="0.000064"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<var>${fetched_name}</var>
+<arg>${get_resp.json()["data"]["first_name"]}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="NOT RUN" start="2025-11-20T07:45:08.486562" elapsed="0.000045"/>
+</kw>
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<arg>${fetched_name}</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="NOT RUN" start="2025-11-20T07:45:08.487054" elapsed="0.000065"/>
+</kw>
+<status status="FAIL" start="2025-11-20T07:45:08.369901" elapsed="0.117765">Url: https://reqres.in/api/users Expected status: 401 != 201</status>
+</test>
+<status status="FAIL" start="2025-11-20T07:45:08.260291" elapsed="0.229036"/>
+</suite>
+<suite id="s1-s2" name="Google Test" source="C:\Users\RanjanaA\Desktop\November 2025\RobotFrameworkDemo\tests\google_test.robot">
+<test id="s1-s2-t1" name="Verify Google Page Title" line="9">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-11-20T07:45:08.729755" level="INFO">Opening browser 'chrome' to base url 'https://www.google.com'.</msg>
+<arg>${URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-11-20T07:45:08.729439" elapsed="2.733585"/>
+</kw>
+<kw name="Title Should Be" owner="SeleniumLibrary">
+<msg time="2025-11-20T07:45:11.477165" level="INFO">Page title is 'Google'.</msg>
+<arg>Google</arg>
+<doc>Verifies that the current page title equals ``title``.</doc>
+<status status="PASS" start="2025-11-20T07:45:11.463552" elapsed="0.013716"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-11-20T07:45:11.477554" elapsed="2.185448"/>
+</kw>
+<status status="PASS" start="2025-11-20T07:45:08.728683" elapsed="4.935127"/>
+</test>
+<status status="PASS" start="2025-11-20T07:45:08.490735" elapsed="5.174852"/>
+</suite>
+<suite id="s1-s3" name="Screenshot Test" source="C:\Users\RanjanaA\Desktop\November 2025\RobotFrameworkDemo\tests\screenshot_test.robot">
+<test id="s1-s3-t1" name="Verify Google" line="2">
+<kw name="Open Browser">
+<msg time="2025-11-20T07:45:13.675154" level="FAIL">No keyword with name 'Open Browser' found.</msg>
+<arg>https://www.google.com</arg>
+<arg>chrome</arg>
+<status status="FAIL" start="2025-11-20T07:45:13.675031" elapsed="0.000597">No keyword with name 'Open Browser' found.</status>
+</kw>
+<kw name="Capture Page Screenshot">
+<status status="NOT RUN" start="2025-11-20T07:45:13.676423" elapsed="0.000072"/>
+</kw>
+<kw name="Close Browser">
+<status status="NOT RUN" start="2025-11-20T07:45:13.677105" elapsed="0.000063"/>
+</kw>
+<status status="FAIL" start="2025-11-20T07:45:13.671972" elapsed="0.005860">No keyword with name 'Open Browser' found.</status>
+</test>
+<status status="FAIL" start="2025-11-20T07:45:13.667785" elapsed="0.012143"/>
+</suite>
+<status status="FAIL" start="2025-11-20T07:45:08.227422" elapsed="5.454347"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="2" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Tests" id="s1" pass="1" fail="2" skip="0">Tests</stat>
+<stat name="Api Test" id="s1-s1" pass="0" fail="1" skip="0">Tests.Api Test</stat>
+<stat name="Google Test" id="s1-s2" pass="1" fail="0" skip="0">Tests.Google Test</stat>
+<stat name="Screenshot Test" id="s1-s3" pass="0" fail="1" skip="0">Tests.Screenshot Test</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2025-11-20T07:45:08.371918" level="WARN">Keyword 'RequestsLibrary.Post Request' is deprecated. Please use `POST On Session` instead.</msg>
+<msg time="2025-11-20T07:45:08.484720" level="WARN">Keyword 'RequestsLibrary.Get Request' is deprecated. Please use `GET On Session` instead.</msg>
+</errors>
+</robot>
